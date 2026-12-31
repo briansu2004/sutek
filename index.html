@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Sutek — Toronto-based IT and AI consulting by Brian Su. 34 years in IT: applied AI and LLM systems, data engineering, cloud platforms, DevOps modernization, and technical leadership. Available for contract engagements and senior full-time roles." />
+    <link rel="icon" href="data:," />
+    <title>Sutek — IT &amp; AI Consulting | Brian Su, Toronto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Phone tap targets: at least 32px tall. */
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      /* Sutek — English edition. Structure is i18n-ready: all copy lives in
+         plain sections so FR / 中文 / 粤语 / ES editions can mirror this file
+         (or swap strings) later without a redesign. */
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --ink: #12263c;
+        --ink-2: #42566b;
+        --ink-3: #6b7f93;
+        --line: #dde5ec;
+        --navy: #0d1f33;
+        --navy-2: #14304e;
+        --accent: #0e7c7b;
+        --accent-ink: #0a5f5e;
+        --amber: #e39a2d;
+        --chip: #eaf2f2;
+        --radius: 14px;
+        --max: 1080px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a141f;
+          --surface: #101e2e;
+          --ink: #e8eff6;
+          --ink-2: #b3c3d4;
+          --ink-3: #8499ad;
+          --line: #22374d;
+          --navy: #0d1f33;
+          --navy-2: #16334f;
+          --accent: #2bb3b1;
+          --accent-ink: #5fd0ce;
+          --chip: #14303a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent-ink); }
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      /* ---------- Top bar ---------- */
+      header.bar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar-in { display: flex; align-items: center; gap: 18px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+      .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); margin-right: auto; padding: 6px 0; }
+      .brand .word { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+      .brand .word .dot { color: var(--amber); }
+      .brand .tag { font-size: 12.5px; color: var(--ink-3); letter-spacing: 0.04em; }
+      nav.main { display: flex; gap: 4px; flex-wrap: wrap; }
+      nav.main a {
+        color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500;
+        padding: 8px 11px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      nav.main a:hover { color: var(--ink); background: var(--chip); }
+      .langs { display: flex; align-items: center; gap: 2px; font-size: 13.5px; }
+      .langs button {
+        border: 0; background: transparent; color: var(--ink-3); cursor: pointer;
+        font: inherit; font-size: 13.5px; padding: 8px 7px; border-radius: 7px; min-height: 36px;
+      }
+      .langs button:hover { color: var(--ink); background: var(--chip); }
+      .langs button[aria-current="true"] { color: var(--ink); font-weight: 700; }
+      .langs .sep { color: var(--line); }
+      .lang-note {
+        display: none; width: 100%; font-size: 13.5px; color: var(--ink-2);
+        background: var(--chip); border-radius: 9px; padding: 8px 12px;
+      }
+      .lang-note.show { display: block; }
+
+      /* ---------- Hero ---------- */
+      .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #eaf1f8; }
+      .hero-in { padding: 64px 22px 0; max-width: var(--max); margin: 0 auto; }
+      .hero .kicker {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
+        letter-spacing: 0.14em; text-transform: uppercase; color: #9fd8d7; margin: 0 0 18px;
+      }
+      .hero h1 {
+        margin: 0 0 20px; font-size: clamp(34px, 6vw, 56px); line-height: 1.12;
+        letter-spacing: -0.025em; font-weight: 700; max-width: 17em;
+      }
+      .hero h1 .hl { color: var(--amber); }
+      .hero .lede { margin: 0 0 34px; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.6; color: #c3d3e3; max-width: 42em; }
+      .hero .lede strong { color: #fff; font-weight: 600; }
+      .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+      .path {
+        display: block; text-decoration: none; color: #eaf1f8;
+        border: 1px solid rgba(255,255,255,0.22); border-radius: var(--radius);
+        padding: 20px 22px; background: rgba(255,255,255,0.04);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .path:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.45); }
+      .path .p-title { font-size: 19px; font-weight: 700; margin: 0 0 6px; }
+      .path .p-title .arrow { color: var(--amber); }
+      .path p { margin: 0; font-size: 15px; line-height: 1.55; color: #b9cbdd; }
+      .stats {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid rgba(255,255,255,0.16);
+      }
+      .stat { padding: 22px 18px 26px 0; }
+      .stat + .stat { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.16); }
+      .stat .n { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+      .stat .n .unit { color: var(--amber); }
+      .stat .d { font-size: 13.5px; color: #a9bfd4; line-height: 1.45; margin-top: 4px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 64px 0 8px; }
+      .sec-head { margin-bottom: 30px; }
+      .sec-head h2 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.02em; line-height: 1.2; }
+      .sec-head p { margin: 0; color: var(--ink-2); max-width: 44em; }
+
+      /* Services — editorial numbered rows */
+      .svc { display: grid; grid-template-columns: 64px 1fr; gap: 8px 22px; padding: 28px 0; border-top: 1px solid var(--line); }
+      .svc:last-child { border-bottom: 1px solid var(--line); }
+      .svc .num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 15px; color: var(--accent-ink); padding-top: 5px; }
+      .svc h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.01em; }
+      .svc p { margin: 0 0 14px; color: var(--ink-2); max-width: 46em; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+      .chips li {
+        font-size: 13px; font-weight: 500; color: var(--ink-2);
+        background: var(--chip); border-radius: 999px; padding: 4px 11px;
+      }
+
+      /* Selected work */
+      .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .work {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px 22px; display: flex; flex-direction: column;
+      }
+      .work .where {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px;
+        letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px;
+      }
+      .work h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; }
+      .work p { margin: 0 0 16px; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+      .work .metrics { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+      .work .metrics div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+      .work .metrics b { font-weight: 700; white-space: nowrap; }
+      .work .metrics span { color: var(--ink-3); text-align: right; }
+
+      /* Experience */
+      .xp { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+      .timeline { margin: 0; padding: 0; list-style: none; }
+      .timeline li { display: grid; grid-template-columns: 128px 1fr; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+      .timeline li:first-child { border-top: 0; padding-top: 2px; }
+      .timeline .when { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13.5px; color: var(--ink-3); padding-top: 3px; }
+      .timeline h3 { margin: 0 0 4px; font-size: 17.5px; }
+      .timeline p { margin: 0; font-size: 15px; color: var(--ink-2); }
+      .side-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; align-self: start; }
+      .side-box h3 { margin: 0 0 14px; font-size: 16px; }
+      .side-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; font-size: 15px; color: var(--ink-2); }
+      .side-box li { padding-left: 20px; position: relative; }
+      .side-box li::before { content: "—"; position: absolute; left: 0; color: var(--amber); font-weight: 700; }
+      .side-box li b { color: var(--ink); font-weight: 600; }
+
+      /* About */
+      .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+      .about-grid p { margin: 0 0 16px; color: var(--ink-2); }
+      .about-grid p strong { color: var(--ink); }
+      .langs-card { background: var(--navy); color: #eaf1f8; border-radius: var(--radius); padding: 26px 24px; }
+      .langs-card h3 { margin: 0 0 8px; font-size: 18px; color: #fff; }
+      .langs-card p { margin: 0 0 16px; font-size: 15px; color: #b9cbdd; }
+      .langs-card .chips li { background: rgba(255,255,255,0.1); color: #dbe7f2; }
+      .langs-card .soon { margin: 16px 0 0; font-size: 13.5px; color: #93aec6; }
+
+      /* Engagement */
+      .engage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .engage {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px 26px; display: flex; flex-direction: column;
+      }
+      .engage.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+      .engage .e-kicker {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px;
+      }
+      .engage h3 { margin: 0 0 10px; font-size: 22px; letter-spacing: -0.01em; }
+      .engage > p { margin: 0 0 18px; color: var(--ink-2); font-size: 15.5px; }
+      .engage ul { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; color: var(--ink-2); }
+      .engage li { padding-left: 24px; position: relative; }
+      .engage li::before {
+        content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px;
+        border-radius: 50%; background: var(--amber);
+      }
+      .btn {
+        margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 12px 20px; border-radius: 10px; text-decoration: none;
+        font-weight: 600; font-size: 16px; border: 1px solid var(--accent);
+        color: var(--accent-ink); background: transparent; cursor: pointer; font-family: inherit;
+      }
+      .btn:hover { background: var(--chip); }
+      .btn.solid { background: var(--accent); color: #fff; }
+      .btn.solid:hover { background: var(--accent-ink); }
+
+      /* Contact / footer */
+      .contact { margin-top: 72px; background: var(--navy); color: #eaf1f8; }
+      .contact-in { padding: 56px 22px 34px; max-width: var(--max); margin: 0 auto; }
+      .contact h2 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; color: #fff; }
+      .contact .sub { margin: 0 0 30px; color: #b9cbdd; max-width: 40em; }
+      .contact-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 44px; }
+      .contact .btn { border-color: rgba(255,255,255,0.4); color: #fff; margin-top: 0; }
+      .contact .btn:hover { background: rgba(255,255,255,0.1); }
+      .contact .btn.solid { background: var(--amber); border-color: var(--amber); color: #241a05; }
+      .contact .btn.solid:hover { background: #f0ac45; }
+      .copied { font-size: 14px; color: #9fd8d7; min-height: 1.4em; }
+      .foot {
+        border-top: 1px solid rgba(255,255,255,0.16); padding-top: 22px;
+        display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; color: #93aec6;
+      }
+      .foot a { color: #c3d3e3; padding: 6px 0; display: inline-block; }
+      .foot .spacer { margin-left: auto; }
+
+      @media (max-width: 860px) {
+        .work-grid { grid-template-columns: 1fr; }
+        .xp, .about-grid { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+        .stat { border-top: 1px solid rgba(255,255,255,0.16); }
+        .stat:nth-child(-n+2) { border-top: 0; }
+      }
+      @media (max-width: 620px) {
+        body { font-size: 16px; }
+        .paths, .engage-grid { grid-template-columns: 1fr; }
+        .hero-in { padding-top: 44px; }
+        section { padding-top: 48px; }
+        .svc { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+        .timeline li { grid-template-columns: 1fr; gap: 4px; }
+        nav.main { order: 3; width: 100%; }
+        .brand .tag { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="bar">
+      <div class="wrap bar-in">
+        <a class="brand" href="#top" aria-label="Sutek — home">
+          <span class="word">Sutek<span class="dot">.</span></span>
+          <span class="tag">IT &amp; AI CONSULTING · TORONTO</span>
+        </a>
+        <nav class="main" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#work">Selected work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" aria-current="true" data-lang="English">EN</button><span class="sep">|</span>
+          <button type="button" data-lang="Français">FR</button><span class="sep">|</span>
+          <button type="button" data-lang="中文">中文</button><span class="sep">|</span>
+          <button type="button" data-lang="粤语">粤语</button><span class="sep">|</span>
+          <button type="button" data-lang="Español">ES</button>
+        </div>
+        <p class="lang-note" id="langNote" role="status"></p>
+      </div>
+    </header>
+
+    <div class="hero" id="top">
+      <div class="hero-in">
+        <p class="kicker">Sutek · Federally incorporated in Canada</p>
+        <h1>Senior IT &amp; AI engineering, <span class="hl">delivered end to end.</span></h1>
+        <p class="lede">
+          Sutek is the Toronto-based consulting practice of <strong>Brian Su</strong> — a
+          principal engineer and technical manager with <strong>34 years in IT</strong>, from
+          enterprise platforms and data engineering to production AI systems. One senior
+          person accountable for the outcome: architecture, code, delivery, and support.
+        </p>
+        <div class="paths">
+          <a class="path" href="#engage">
+            <p class="p-title">Hiring a contractor? <span class="arrow">→</span></p>
+            <p>Engage Sutek for AI, data, cloud, or platform work — incorporated, Toronto-based, remote across Canada or hybrid in the GTA.</p>
+          </a>
+          <a class="path" href="#engage">
+            <p class="p-title">Hiring full-time? <span class="arrow">→</span></p>
+            <p>Brian is also open to senior roles in AI engineering, data platforms, and technical support leadership.</p>
+          </a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="n">34<span class="unit"> yrs</span></div>
+            <div class="d">in IT — engineering, architecture, and technical management</div>
+          </div>
+          <div class="stat">
+            <div class="n">10<span class="unit"> yrs</span></div>
+            <div class="d">of contract delivery through Sutek, federally incorporated</div>
+          </div>
+          <div class="stat">
+            <div class="n">10<span class="unit">+</span></div>
+            <div class="d">pipelines modernized at a major Canadian bank in 2026</div>
+          </div>
+          <div class="stat">
+            <div class="n">~1,000</div>
+            <div class="d">users served by a provincial platform across 3 ministries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+
+      <section id="services">
+        <div class="sec-head">
+          <h2>What Sutek does</h2>
+          <p>Four practice areas, one accountable senior engineer. Every engagement is hands-on: Brian designs it, builds it, and stands behind it in production.</p>
+        </div>
+
+        <div class="svc">
+          <div class="num">01</div>
+          <div>
+            <h3>Applied AI &amp; LLM systems</h3>
+            <p>Production-ready AI, not demos: retrieval-augmented generation, agent workflows with MCP, and LLM API integration — with evaluation, security, and cost control built in from day one. Includes LLM gateway operations: token budgets, quotas, rate limits, cost dashboards, and anomaly alerting.</p>
+            <ul class="chips">
+              <li>RAG</li><li>Agents &amp; MCP</li><li>LLM APIs</li><li>Evaluation</li>
+              <li>AI cost control</li><li>Guardrails &amp; audit</li><li>Python</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="num">02</div>
+          <div>
+            <h3>Data engineering &amp; cloud platforms</h3>
+            <p>Medallion-architecture data pipelines (bronze / silver / gold) on Databricks with Scala and Spark, scheduled ETL orchestration on Azure, and analytics that decision-makers actually use — from transaction-outlier detection to employee scorecards.</p>
+            <ul class="chips">
+              <li>Databricks</li><li>Apache Spark</li><li>Scala</li><li>Azure</li>
+              <li>ETL pipelines</li><li>Data quality</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="num">03</div>
+          <div>
+            <h3>DevOps &amp; platform modernization</h3>
+            <p>Repository and pipeline modernization that teams adopt willingly: GitHub Enterprise migrations, reusable GitHub Actions, Jenkins replacement, and controlled promotion models from DEV/SIT to UAT/PROD. Nine years of containerization, orchestration, and infrastructure as code.</p>
+            <ul class="chips">
+              <li>GitHub Enterprise</li><li>GitHub Actions</li><li>CI/CD</li>
+              <li>Kubernetes</li><li>Terraform</li><li>Migration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="num">04</div>
+          <div>
+            <h3>Technical leadership &amp; production support</h3>
+            <p>Solution architecture and team leadership for cross-functional agile teams, plus the unglamorous work that keeps systems trusted: production incidents, customer escalations, live troubleshooting calls, 24×7 on-call, incident reviews, and clear reporting to executives.</p>
+            <ul class="chips">
+              <li>Solution architecture</li><li>Team leadership</li><li>Incident response</li>
+              <li>On-call</li><li>Executive reporting</li><li>Mentoring</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="sec-head">
+          <h2>Selected work</h2>
+          <p>Recent engagements, described at the level client confidentiality allows. References and a full CV are available on request.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work">
+            <p class="where">Major Canadian bank · 2026</p>
+            <h3>GitHub &amp; data platform modernization, AI-assisted</h3>
+            <p>Migrated repositories from on-prem GitHub Enterprise Server to GitHub Enterprise Cloud, replaced Jenkins pipelines with reusable GitHub Actions, and built bronze/silver/gold Databricks pipelines for transaction-outlier detection and employee scorecards. Created agent skills the whole team now uses for repetitive work.</p>
+            <div class="metrics">
+              <div><b>7</b><span>repositories migrated</span></div>
+              <div><b>10+</b><span>pipelines rebuilt</span></div>
+              <div><b>~20</b><span>developers across 2 teams</span></div>
+              <div><b>6</b><span>agent skills adopted team-wide</span></div>
+            </div>
+          </article>
+
+          <article class="work">
+            <p class="where">Ontario public sector · 2021–2022</p>
+            <h3>Provincial platform replacing two legacy systems</h3>
+            <p>Solution Architect for a platform serving ministries, hospitals, and health providers. Led a 12-person team including 6 co-op students, worked with an internal UX/service-design team, and shipped two releases about three months apart.</p>
+            <div class="metrics">
+              <div><b>~1,000</b><span>users across 3 ministries</span></div>
+              <div><b>2</b><span>legacy systems replaced</span></div>
+              <div><b>12</b><span>person team led</span></div>
+              <div><b>2</b><span>releases, ~3 months apart</span></div>
+            </div>
+          </article>
+
+          <article class="work">
+            <p class="where">AI platform operations</p>
+            <h3>Running LLM platforms safely and affordably</h3>
+            <p>LLM gateway operations with token budgets, quotas, and rate limits; AI cost dashboards with anomaly alerting; security, risk, and compliance controls with sign-offs and audit evidence; and internal user support, runbooks, and onboarding so teams can adopt AI without surprises.</p>
+            <div class="metrics">
+              <div><b>Gateway</b><span>budgets · quotas · limits</span></div>
+              <div><b>Cost</b><span>dashboards &amp; alerts</span></div>
+              <div><b>Controls</b><span>sign-off &amp; audit evidence</span></div>
+              <div><b>Adoption</b><span>runbooks &amp; onboarding</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="sec-head">
+          <h2>Experience</h2>
+          <p>A career spanning hands-on engineering, architecture, and people management — in financial services, the public sector, and global consulting.</p>
+        </div>
+        <div class="xp">
+          <ul class="timeline">
+            <li>
+              <div class="when">2026</div>
+              <div>
+                <h3>Senior AI / Data Engineer — major Canadian bank (via Sutek)</h3>
+                <p>GitHub and pipeline modernization, Azure Functions triggering Databricks ETL, Spark pipelines, and AI-assisted delivery with agent skills.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2021–2022</div>
+              <div>
+                <h3>Solution Architect — Ontario ministries (via Sutek)</h3>
+                <p>Led a 12-person cross-functional team replacing two legacy systems for ~1,000 users across three ministries and many health providers.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2015–2020</div>
+              <div>
+                <h3>Technical Manager — Accenture</h3>
+                <p>Enterprise delivery and technical management in a global consulting environment, including 24×7 on-call support with an onshore team in India.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">Ongoing</div>
+              <div>
+                <h3>Principal Consultant — Sutek</h3>
+                <p>Federally incorporated Canadian consulting company with a decade of contract delivery for enterprise and public-sector clients.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">Education</div>
+              <div>
+                <h3>Bachelor's degree — Beijing Institute of Technology</h3>
+                <p>Author of 20 published Udemy courses on programming, DevOps, and cloud — teaching is how Brian keeps fundamentals sharp.</p>
+              </div>
+            </li>
+          </ul>
+          <aside class="side-box">
+            <h3>Leadership record</h3>
+            <ul>
+              <li><b>9 years</b> of people management, teams up to 6 direct reports</li>
+              <li><b>5 years</b> leading cross-functional agile product teams</li>
+              <li><b>2 years</b> working with UX and service-design teams</li>
+              <li><b>3+ years</b> mentoring co-op students and project managers</li>
+              <li>Hiring, performance reviews, incident reviews, executive reporting</li>
+              <li>Production incidents and customer escalations, handled live</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="sec-head">
+          <h2>About Brian Su</h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>
+              Brian has been building software for over three decades and working with AI
+              since ChatGPT became public — long enough to know which parts of a system
+              must be engineered carefully and which parts an LLM can safely accelerate.
+              He designs and codes with modern AI tools, reviews AI-generated code like any
+              other code, and creates agent skills so repetitive work stays done.
+            </p>
+            <p>
+              Clients get a <strong>principal, not a bench</strong>: the person who scopes the
+              work is the person who ships it and answers for it in production. That has meant
+              modernizing a bank's delivery platform, replacing legacy systems for Ontario
+              ministries, and keeping enterprise systems running through incidents,
+              escalations, and 24×7 on-call rotations.
+            </p>
+            <p>
+              Based in <strong>Toronto, Ontario</strong>, Brian works remotely across Canada
+              and hybrid in the GTA. He is a Canadian citizen, authorized to work anywhere
+              in Canada without sponsorship.
+            </p>
+          </div>
+          <aside class="langs-card">
+            <h3>Working across languages</h3>
+            <p>Brian works in English, Mandarin, and Cantonese, and studies French and Spanish — useful on teams and with clients across Canada and beyond.</p>
+            <ul class="chips">
+              <li>English</li><li>Mandarin 中文</li><li>Cantonese 粤语</li>
+              <li>French</li><li>Spanish</li>
+            </ul>
+            <p class="soon">This site is in English for now. French, Chinese, Cantonese, and Spanish editions are planned.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="engage">
+        <div class="sec-head">
+          <h2>Two ways to work together</h2>
+          <p>Whether you need a contractor who can start delivering quickly or a senior hire who brings decades of judgment, the conversation starts the same way.</p>
+        </div>
+        <div class="engage-grid">
+          <article class="engage featured">
+            <p class="e-kicker">For contract clients</p>
+            <h3>Engage Sutek</h3>
+            <p>A senior engineer-architect on your team, without the overhead of a large consultancy.</p>
+            <ul>
+              <li>Federally incorporated in Canada — simple contracting and invoicing</li>
+              <li>AI, data, cloud, DevOps, or technical-leadership mandates</li>
+              <li>Remote across Canada; hybrid in the Greater Toronto Area</li>
+              <li>Hands-on delivery: architecture through production support</li>
+            </ul>
+            <a class="btn solid" href="mailto:BrianSu2004@hotmail.com?subject=Contract%20engagement%20for%20Sutek">Discuss a contract engagement</a>
+          </article>
+          <article class="engage">
+            <p class="e-kicker">For employers</p>
+            <h3>Hire Brian full-time</h3>
+            <p>Open to senior roles where deep engineering and calm production judgment matter.</p>
+            <ul>
+              <li>Senior AI / data / platform engineering roles</li>
+              <li>Technical support and incident-leadership roles</li>
+              <li>Toronto-based; Canadian citizen, no sponsorship needed</li>
+              <li>Comfortable with on-call, including holiday and weekend rotations</li>
+            </ul>
+            <a class="btn" href="mailto:BrianSu2004@hotmail.com?subject=Full-time%20role%20for%20Brian%20Su">Discuss a full-time role</a>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="contact" id="contact">
+      <div class="contact-in">
+        <h2>Start a conversation</h2>
+        <p class="sub">
+          Tell Brian what you're building, migrating, or trying to keep running.
+          A short note with your timeline and location is plenty to begin — a full CV
+          and references are available on request.
+        </p>
+        <div class="contact-row">
+          <a class="btn solid" href="mailto:BrianSu2004@hotmail.com?subject=Hello%20Sutek">BrianSu2004@hotmail.com</a>
+          <button class="btn" type="button" id="copyEmail">Copy email address</button>
+          <span class="copied" id="copiedMsg" role="status"></span>
+        </div>
+        <div class="foot">
+          <span>© <span id="year">2026</span> Sutek · Toronto, Ontario, Canada</span>
+          <a href="https://github.com/briansu2004" target="_blank" rel="noopener">GitHub — briansu2004</a>
+          <span class="spacer">English edition · FR / 中文 / 粤语 / ES planned</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Language switcher: English is live; other editions are planned.
+        var note = document.getElementById("langNote");
+        var buttons = document.querySelectorAll(".langs button");
+        var noteTimer = null;
+        function hideNote() {
+          note.classList.remove("show");
+          note.textContent = "";
+          if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+        }
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var lang = btn.getAttribute("data-lang");
+            if (lang === "English") {
+              hideNote();
+            } else {
+              note.textContent = "The " + lang + " edition of this site is planned. For now, please write to Brian in " + lang + " — he will be glad to reply.";
+              note.classList.add("show");
+              if (noteTimer) clearTimeout(noteTimer);
+              noteTimer = setTimeout(hideNote, 7000);
+            }
+          });
+        });
+
+        // Copy email with in-page feedback (no alert dialogs).
+        var copyBtn = document.getElementById("copyEmail");
+        var msg = document.getElementById("copiedMsg");
+        copyBtn.addEventListener("click", function () {
+          var email = "BrianSu2004@hotmail.com";
+          function done() { msg.textContent = "Copied — " + email; }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { msg.textContent = email; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
