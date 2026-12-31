@@ -16,9 +16,9 @@
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
     </style>
     <style>
-      /* Sutek — English edition. Structure is i18n-ready: all copy lives in
-         plain sections so FR / 中文 / 粤语 / ES editions can mirror this file
-         (or swap strings) later without a redesign. */
+      /* Sutek — five editions in one file: English (the markup below), plus
+         Français / 中文 / 粤语 / Español string tables in the script at the
+         end of the page, swapped in place by the language switcher. */
       :root {
         --bg: #f6f8fa;
         --surface: #ffffff;
@@ -60,7 +60,9 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          "PingFang SC", "PingFang HK", "Microsoft YaHei", "Microsoft JhengHei",
+          "Noto Sans SC", "Noto Sans TC", sans-serif;
         font-size: 17px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
@@ -95,12 +97,6 @@
       .langs button:hover { color: var(--ink); background: var(--chip); }
       .langs button[aria-current="true"] { color: var(--ink); font-weight: 700; }
       .langs .sep { color: var(--line); }
-      .lang-note {
-        display: none; width: 100%; font-size: 13.5px; color: var(--ink-2);
-        background: var(--chip); border-radius: 9px; padding: 8px 12px;
-      }
-      .lang-note.show { display: block; }
-
       /* ---------- Hero ---------- */
       .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); color: #eaf1f8; }
       .hero-in { padding: 64px 22px 0; max-width: var(--max); margin: 0 auto; }
@@ -279,13 +275,12 @@
           <a href="#contact">Contact</a>
         </nav>
         <div class="langs" role="group" aria-label="Language">
-          <button type="button" aria-current="true" data-lang="English">EN</button><span class="sep">|</span>
-          <button type="button" data-lang="Français">FR</button><span class="sep">|</span>
-          <button type="button" data-lang="中文">中文</button><span class="sep">|</span>
-          <button type="button" data-lang="粤语">粤语</button><span class="sep">|</span>
-          <button type="button" data-lang="Español">ES</button>
+          <button type="button" aria-current="true" data-lang="en" lang="en">EN</button><span class="sep">|</span>
+          <button type="button" data-lang="fr" lang="fr">FR</button><span class="sep">|</span>
+          <button type="button" data-lang="zh" lang="zh-Hans">中文</button><span class="sep">|</span>
+          <button type="button" data-lang="yue" lang="yue">粤语</button><span class="sep">|</span>
+          <button type="button" data-lang="es" lang="es">ES</button>
         </div>
-        <p class="lang-note" id="langNote" role="status"></p>
       </div>
     </header>
 
@@ -301,11 +296,11 @@
         </p>
         <div class="paths">
           <a class="path" href="#engage">
-            <p class="p-title">Hiring a contractor? <span class="arrow">→</span></p>
+            <p class="p-title">Hiring a contractor?&nbsp;<span class="arrow">→</span></p>
             <p>Engage Sutek for AI, data, cloud, or platform work — incorporated, Toronto-based, remote across Canada or hybrid in the GTA.</p>
           </a>
           <a class="path" href="#engage">
-            <p class="p-title">Hiring full-time? <span class="arrow">→</span></p>
+            <p class="p-title">Hiring full-time?&nbsp;<span class="arrow">→</span></p>
             <p>Brian is also open to senior roles in AI engineering, data platforms, and technical support leadership.</p>
           </a>
         </div>
@@ -521,7 +516,7 @@
               <li>English</li><li>Mandarin 中文</li><li>Cantonese 粤语</li>
               <li>French</li><li>Spanish</li>
             </ul>
-            <p class="soon">This site is in English for now. French, Chinese, Cantonese, and Spanish editions are planned.</p>
+            <p class="soon">This site is available in English, French, Chinese, Cantonese, and Spanish — switch languages at the top of the page.</p>
           </aside>
         </div>
       </section>
@@ -577,57 +572,665 @@
         <div class="foot">
           <span>© <span id="year">2026</span> Sutek · Toronto, Ontario, Canada</span>
           <a href="https://github.com/briansu2004" target="_blank" rel="noopener">GitHub — briansu2004</a>
-          <span class="spacer">English edition · FR / 中文 / 粤语 / ES planned</span>
+          <span class="spacer">English · Français · 中文 · 粤语 · Español</span>
         </div>
       </div>
     </footer>
 
     <script>
       (function () {
-        document.getElementById("year").textContent = new Date().getFullYear();
+        "use strict";
 
-        // Language switcher: English is live; other editions are planned.
-        var note = document.getElementById("langNote");
+        /* Five editions, one page. English is the markup above; the tables
+           below swap every string in place for Français / 中文 / 粤语 /
+           Español. Keys are CSS selectors; array values follow document
+           order for repeated elements. */
+        var EMAIL = "BrianSu2004@hotmail.com";
+        var HTML_LANG = { en: "en", fr: "fr", zh: "zh-Hans", yue: "yue", es: "es" };
+
+        var I18N = {
+          fr: {
+            title: "Sutek — Conseil en TI et IA | Brian Su, Toronto",
+            desc: "Sutek — conseil en TI et en IA à Toronto, par Brian Su. 34 ans en TI : IA appliquée et systèmes LLM, ingénierie des données, plateformes infonuagiques, modernisation DevOps et leadership technique. Disponible pour des mandats contractuels et des postes de haut niveau à temps plein.",
+            copied: "Copié — ",
+            subjects: ["Mandat contractuel pour Sutek", "Poste à temps plein pour Brian Su", "Bonjour Sutek"],
+            aria: { brand: "Sutek — accueil", nav: "Principal", langs: "Langue" },
+            text: {
+              ".brand .tag": "CONSEIL EN TI ET IA · TORONTO",
+              "nav.main a": ["Services", "Réalisations", "Expérience", "À propos", "Contact"],
+              ".hero .kicker": "Sutek · Société constituée au fédéral, Canada",
+              ".hero h1": "Ingénierie TI et IA de haut niveau, <span class='hl'>livrée de bout en bout.</span>",
+              ".hero .lede": "Sutek est le cabinet de conseil torontois de <strong>Brian Su</strong> — ingénieur principal et gestionnaire technique comptant <strong>34 ans d'expérience en TI</strong>, des plateformes d'entreprise et de l'ingénierie des données aux systèmes d'IA en production. Une seule personne d'expérience responsable du résultat : architecture, code, livraison et soutien.",
+              ".path .p-title": [
+                "Vous cherchez un consultant ?&nbsp;<span class='arrow'>→</span>",
+                "Vous recrutez à temps plein ?&nbsp;<span class='arrow'>→</span>"
+              ],
+              ".path p:not(.p-title)": [
+                "Confiez à Sutek vos projets d'IA, de données, d'infonuagique ou de plateforme — société constituée, basée à Toronto, à distance partout au Canada ou en mode hybride dans la région du Grand Toronto.",
+                "Brian est aussi ouvert aux postes de haut niveau en ingénierie de l'IA, plateformes de données et direction du soutien technique."
+              ],
+              ".stat .n": ["34<span class='unit'> ans</span>", "10<span class='unit'> ans</span>", "10<span class='unit'>+</span>", "~1 000"],
+              ".stat .d": [
+                "en TI — ingénierie, architecture et gestion technique",
+                "de livraison en mode contractuel via Sutek, société constituée au fédéral",
+                "pipelines modernisés dans une grande banque canadienne en 2026",
+                "utilisateurs servis par une plateforme provinciale dans 3 ministères"
+              ],
+              "#services .sec-head h2": "Ce que fait Sutek",
+              "#services .sec-head p": "Quatre domaines d'expertise, un seul ingénieur d'expérience responsable. Chaque mandat est concret : Brian conçoit, construit et répond du résultat en production.",
+              ".svc h3": [
+                "IA appliquée et systèmes LLM",
+                "Ingénierie des données et plateformes infonuagiques",
+                "DevOps et modernisation de plateformes",
+                "Leadership technique et soutien en production"
+              ],
+              ".svc p": [
+                "Une IA prête pour la production, pas des démos : génération augmentée par récupération (RAG), flux d'agents avec MCP et intégration d'API LLM — avec évaluation, sécurité et contrôle des coûts dès le premier jour. Inclut l'exploitation de passerelles LLM : budgets de jetons, quotas, limites de débit, tableaux de bord des coûts et alertes d'anomalies.",
+                "Pipelines de données en architecture médaillon (bronze / argent / or) sur Databricks avec Scala et Spark, orchestration ETL planifiée sur Azure, et des analyses que les décideurs utilisent vraiment — de la détection de transactions atypiques aux tableaux de bord d'employés.",
+                "Modernisation des dépôts et des pipelines que les équipes adoptent volontiers : migrations vers GitHub Enterprise, GitHub Actions réutilisables, remplacement de Jenkins et modèle de promotion contrôlé de DEV/SIT vers UAT/PROD. Neuf ans de conteneurisation, d'orchestration et d'infrastructure en code.",
+                "Architecture de solutions et leadership d'équipe pour des équipes agiles multidisciplinaires, plus le travail discret qui inspire confiance : incidents en production, escalades clients, dépannage en direct, astreinte 24×7, revues d'incidents et rapports clairs à la direction."
+              ],
+              ".svc .chips li": [
+                "RAG", "Agents et MCP", "API LLM", "Évaluation", "Contrôle des coûts IA", "Garde-fous et audit", "Python",
+                "Databricks", "Apache Spark", "Scala", "Azure", "Pipelines ETL", "Qualité des données",
+                "GitHub Enterprise", "GitHub Actions", "CI/CD", "Kubernetes", "Terraform", "Migration",
+                "Architecture de solutions", "Leadership d'équipe", "Réponse aux incidents", "Astreinte", "Rapports à la direction", "Mentorat"
+              ],
+              "#work .sec-head h2": "Réalisations choisies",
+              "#work .sec-head p": "Mandats récents, décrits au niveau que permet la confidentialité des clients. Références et CV complet sur demande.",
+              ".work .where": [
+                "Grande banque canadienne · 2026",
+                "Secteur public ontarien · 2021–2022",
+                "Exploitation de plateformes d'IA"
+              ],
+              ".work h3": [
+                "Modernisation GitHub et plateforme de données, assistée par IA",
+                "Plateforme provinciale remplaçant deux systèmes hérités",
+                "Exploiter des plateformes LLM en sécurité et à coût maîtrisé"
+              ],
+              ".work > p:not(.where)": [
+                "Migration des dépôts de GitHub Enterprise Server (sur site) vers GitHub Enterprise Cloud, remplacement des pipelines Jenkins par des GitHub Actions réutilisables et création de pipelines Databricks bronze/argent/or pour la détection de transactions atypiques et les tableaux de bord d'employés. Création de compétences d'agents que toute l'équipe utilise désormais.",
+                "Architecte de solutions pour une plateforme servant des ministères, des hôpitaux et des fournisseurs de soins de santé. Direction d'une équipe de 12 personnes, dont 6 stagiaires coop, collaboration avec une équipe interne UX et conception de services, et livraison de deux versions à environ trois mois d'intervalle.",
+                "Exploitation de passerelles LLM avec budgets de jetons, quotas et limites de débit ; tableaux de bord des coûts IA avec alertes d'anomalies ; contrôles de sécurité, de risque et de conformité avec approbations et preuves d'audit ; soutien aux utilisateurs internes, guides d'exploitation et intégration pour adopter l'IA sans surprises."
+              ],
+              ".work .metrics b": ["7", "10+", "~20", "6", "~1 000", "2", "12", "2", "Passerelle", "Coûts", "Contrôles", "Adoption"],
+              ".work .metrics span": [
+                "dépôts migrés", "pipelines reconstruits", "développeurs dans 2 équipes", "compétences d'agents adoptées par toute l'équipe",
+                "utilisateurs dans 3 ministères", "systèmes hérités remplacés", "personnes dans l'équipe dirigée", "versions, à ~3 mois d'intervalle",
+                "budgets · quotas · limites", "tableaux de bord et alertes", "approbations et preuves d'audit", "guides et intégration"
+              ],
+              "#experience .sec-head h2": "Expérience",
+              "#experience .sec-head p": "Une carrière alliant ingénierie pratique, architecture et gestion de personnes — en services financiers, dans le secteur public et en conseil mondial.",
+              ".timeline .when": ["2026", "2021–2022", "2015–2020", "En cours", "Formation"],
+              ".timeline h3": [
+                "Ingénieur principal IA / données — grande banque canadienne (via Sutek)",
+                "Architecte de solutions — ministères de l'Ontario (via Sutek)",
+                "Gestionnaire technique — Accenture",
+                "Consultant principal — Sutek",
+                "Baccalauréat — Institut de technologie de Pékin (Beijing Institute of Technology)"
+              ],
+              ".timeline p": [
+                "Modernisation GitHub et des pipelines, Azure Functions déclenchant l'ETL Databricks, pipelines Spark et livraison assistée par IA avec compétences d'agents.",
+                "Direction d'une équipe multidisciplinaire de 12 personnes remplaçant deux systèmes hérités pour ~1 000 utilisateurs dans trois ministères et de nombreux fournisseurs de soins.",
+                "Livraison d'entreprise et gestion technique en conseil mondial, y compris astreinte 24×7 avec une équipe en Inde.",
+                "Société de conseil canadienne constituée au fédéral, avec dix ans de livraison contractuelle pour des clients d'entreprise et du secteur public.",
+                "Auteur de 20 cours Udemy publiés sur la programmation, DevOps et l'infonuagique — enseigner est sa façon de garder les fondamentaux affûtés."
+              ],
+              ".side-box h3": "Parcours en leadership",
+              ".side-box li": [
+                "<b>9 ans</b> de gestion de personnes, équipes jusqu'à 6 subordonnés directs",
+                "<b>5 ans</b> à diriger des équipes de produits agiles multidisciplinaires",
+                "<b>2 ans</b> de collaboration avec des équipes UX et conception de services",
+                "<b>3 ans et +</b> de mentorat auprès de stagiaires coop et de gestionnaires de projet",
+                "Embauche, évaluations de rendement, revues d'incidents, rapports à la direction",
+                "Incidents en production et escalades clients, gérés en direct"
+              ],
+              "#about .sec-head h2": "À propos de Brian Su",
+              ".about-grid > div p": [
+                "Brian développe des logiciels depuis plus de trois décennies et travaille avec l'IA depuis l'arrivée publique de ChatGPT — assez longtemps pour savoir quelles parties d'un système doivent être conçues avec soin et lesquelles un LLM peut accélérer en toute sécurité. Il conçoit et code avec des outils d'IA modernes, relit le code généré par l'IA comme tout autre code et crée des compétences d'agents pour que le travail répétitif reste fait.",
+                "Les clients obtiennent un <strong>principal, pas une équipe en réserve</strong> : la personne qui définit le travail est celle qui le livre et en répond en production. Cela a signifié moderniser la plateforme de livraison d'une banque, remplacer des systèmes hérités pour des ministères ontariens et maintenir des systèmes d'entreprise en marche malgré incidents, escalades et astreintes 24×7.",
+                "Basé à <strong>Toronto, en Ontario</strong>, Brian travaille à distance partout au Canada et en mode hybride dans la région du Grand Toronto. Citoyen canadien, il est autorisé à travailler partout au Canada sans parrainage."
+              ],
+              ".langs-card h3": "Travailler en plusieurs langues",
+              ".langs-card p:not(.soon)": "Brian travaille en anglais, en mandarin et en cantonais, et étudie le français et l'espagnol — un atout auprès d'équipes et de clients partout au Canada et au-delà.",
+              ".langs-card .chips li": ["Anglais", "Mandarin 中文", "Cantonais 粤语", "Français", "Espagnol"],
+              ".langs-card .soon": "Ce site est offert en anglais, français, chinois, cantonais et espagnol — changez de langue en haut de la page.",
+              "#engage .sec-head h2": "Deux façons de travailler ensemble",
+              "#engage .sec-head p": "Que vous cherchiez un consultant capable de livrer rapidement ou un employé d'expérience au jugement éprouvé, la conversation commence de la même façon.",
+              ".engage .e-kicker": ["Pour les clients contractuels", "Pour les employeurs"],
+              ".engage h3": ["Engager Sutek", "Embaucher Brian à temps plein"],
+              ".engage > p": [
+                "Un ingénieur-architecte d'expérience dans votre équipe, sans les frais généraux d'un grand cabinet.",
+                "Ouvert aux postes de haut niveau où l'ingénierie approfondie et un jugement calme en production comptent."
+              ],
+              ".engage li": [
+                "Société constituée au fédéral au Canada — contrats et facturation simples",
+                "Mandats en IA, données, infonuagique, DevOps ou leadership technique",
+                "À distance partout au Canada ; hybride dans la région du Grand Toronto",
+                "Livraison concrète : de l'architecture au soutien en production",
+                "Postes de haut niveau en ingénierie IA / données / plateformes",
+                "Postes en soutien technique et direction des incidents",
+                "Basé à Toronto ; citoyen canadien, aucun parrainage requis",
+                "À l'aise avec l'astreinte, y compris les jours fériés et les fins de semaine"
+              ],
+              ".engage .btn": ["Discuter d'un mandat contractuel", "Discuter d'un poste à temps plein"],
+              ".contact h2": "Entamons la conversation",
+              ".contact .sub": "Dites à Brian ce que vous construisez, migrez ou cherchez à maintenir en marche. Un court message avec votre échéancier et votre lieu suffit pour commencer — CV complet et références sur demande.",
+              "#copyEmail": "Copier l'adresse courriel",
+              ".foot > span": ["© <span id='year'>2026</span> Sutek · Toronto, Ontario, Canada"]
+            }
+          },
+
+          zh: {
+            title: "Sutek — IT 与 AI 咨询 | Brian Su，多伦多",
+            desc: "Sutek——Brian Su 在多伦多的 IT 与 AI 咨询公司。34 年 IT 经验：应用 AI 与大语言模型系统、数据工程、云平台、DevOps 现代化与技术领导。可承接合同项目，也考虑资深全职职位。",
+            copied: "已复制——",
+            subjects: ["Sutek 合同项目咨询", "Brian Su 全职职位", "你好 Sutek"],
+            aria: { brand: "Sutek — 首页", nav: "主导航", langs: "语言" },
+            text: {
+              ".brand .tag": "IT 与 AI 咨询 · 多伦多",
+              "nav.main a": ["服务", "代表项目", "经历", "关于", "联系"],
+              ".hero .kicker": "Sutek · 加拿大联邦注册公司",
+              ".hero h1": "资深 IT 与 AI 工程，<span class='hl'>端到端交付。</span>",
+              ".hero .lede": "Sutek 是 <strong>Brian Su</strong> 在多伦多的咨询公司——他是首席工程师兼技术经理，拥有 <strong>34 年 IT 经验</strong>，从企业平台、数据工程到生产级 AI 系统。由一位资深人士对结果全权负责：架构、代码、交付与支持。",
+              ".path .p-title": [
+                "需要合同顾问？&nbsp;<span class='arrow'>→</span>",
+                "招聘全职员工？&nbsp;<span class='arrow'>→</span>"
+              ],
+              ".path p:not(.p-title)": [
+                "将 AI、数据、云或平台项目交给 Sutek——公司已注册，总部位于多伦多，可远程服务全加拿大，或在大多伦多地区混合办公。",
+                "Brian 也愿意考虑 AI 工程、数据平台和技术支持领导方面的资深职位。"
+              ],
+              ".stat .n": ["34<span class='unit'> 年</span>", "10<span class='unit'> 年</span>", "10<span class='unit'>+</span>", "~1,000"],
+              ".stat .d": [
+                "IT 经验——工程、架构与技术管理",
+                "通过 Sutek 提供合同交付服务，公司为联邦注册",
+                "2026 年为一家加拿大大型银行现代化的数据管道",
+                "一套省级平台服务的用户，覆盖 3 个省级部门"
+              ],
+              "#services .sec-head h2": "Sutek 的服务",
+              "#services .sec-head p": "四大业务领域，由一位资深工程师全权负责。每个项目都亲力亲为：Brian 亲自设计、亲自构建，并在生产环境中负责到底。",
+              ".svc h3": [
+                "应用 AI 与大语言模型系统",
+                "数据工程与云平台",
+                "DevOps 与平台现代化",
+                "技术领导与生产支持"
+              ],
+              ".svc p": [
+                "可上生产的 AI，而非演示品：检索增强生成（RAG）、基于 MCP 的智能体工作流、大语言模型 API 集成——从第一天起就内置评估、安全与成本控制。还包括 LLM 网关运营：令牌预算、配额、速率限制、成本仪表盘与异常告警。",
+                "基于 Databricks、Scala 与 Spark 的奖章架构（铜 / 银 / 金）数据管道，Azure 上的定时 ETL 编排，以及决策者真正会用的分析——从交易异常检测到员工记分卡。",
+                "团队乐于接受的代码仓库与流水线现代化：GitHub Enterprise 迁移、可复用的 GitHub Actions、替换 Jenkins，以及从 DEV/SIT 到 UAT/PROD 的受控发布模型。九年容器化、编排与基础设施即代码经验。",
+                "为跨职能敏捷团队提供解决方案架构与团队领导，以及那些让系统值得信赖的幕后工作：生产事故、客户升级、实时故障排查、24×7 待命、事故复盘与清晰的高管汇报。"
+              ],
+              ".svc .chips li": [
+                "RAG", "智能体与 MCP", "LLM API", "评估", "AI 成本控制", "安全护栏与审计", "Python",
+                "Databricks", "Apache Spark", "Scala", "Azure", "ETL 管道", "数据质量",
+                "GitHub Enterprise", "GitHub Actions", "CI/CD", "Kubernetes", "Terraform", "迁移",
+                "解决方案架构", "团队领导", "事故响应", "待命值班", "高管汇报", "指导新人"
+              ],
+              "#work .sec-head h2": "代表项目",
+              "#work .sec-head p": "近期项目，描述程度以客户保密要求为限。推荐人与完整简历可应要求提供。",
+              ".work .where": [
+                "加拿大大型银行 · 2026",
+                "安大略省公共部门 · 2021–2022",
+                "AI 平台运营"
+              ],
+              ".work h3": [
+                "GitHub 与数据平台现代化，AI 辅助交付",
+                "省级平台，替换两套旧系统",
+                "安全且经济地运营 LLM 平台"
+              ],
+              ".work > p:not(.where)": [
+                "将代码仓库从本地 GitHub Enterprise Server 迁移到 GitHub Enterprise Cloud，用可复用的 GitHub Actions 替换 Jenkins 流水线，并构建铜/银/金 Databricks 管道，用于交易异常检测与员工记分卡。还创建了全团队都在用的智能体技能。",
+                "担任解决方案架构师，平台服务于省级部门、医院与医疗服务机构。领导一支 12 人团队（包括 6 名实习生），与内部 UX/服务设计团队协作，约三个月内交付了两个版本。",
+                "LLM 网关运营，包括令牌预算、配额与速率限制；AI 成本仪表盘与异常告警；安全、风险与合规控制，包括签批与审计证据；以及内部用户支持、运行手册与上手培训，让团队无惊无险地采用 AI。"
+              ],
+              ".work .metrics b": ["7", "10+", "~20", "6", "~1,000", "2", "12", "2", "网关", "成本", "控制", "采用推广"],
+              ".work .metrics span": [
+                "已迁移的代码仓库", "已重建的管道", "名开发人员，跨 2 个团队", "全团队采用的智能体技能",
+                "名用户，覆盖 3 个省级部门", "已替换的旧系统", "人团队，由 Brian 领导", "个版本，间隔约 3 个月",
+                "预算 · 配额 · 限制", "仪表盘与告警", "签批与审计证据", "运行手册与上手培训"
+              ],
+              "#experience .sec-head h2": "经历",
+              "#experience .sec-head p": "职业生涯横跨一线工程、架构与人员管理——涉及金融服务、公共部门与全球咨询行业。",
+              ".timeline .when": ["2026", "2021–2022", "2015–2020", "持续进行", "教育背景"],
+              ".timeline h3": [
+                "资深 AI / 数据工程师——加拿大大型银行（通过 Sutek）",
+                "解决方案架构师——安大略省政府部门（通过 Sutek）",
+                "技术经理——埃森哲 (Accenture)",
+                "首席顾问——Sutek",
+                "学士学位——北京理工大学"
+              ],
+              ".timeline p": [
+                "GitHub 与流水线现代化、Azure Functions 触发 Databricks ETL、Spark 管道，以及借助智能体技能的 AI 辅助交付。",
+                "领导 12 人跨职能团队，为三个省级部门及众多医疗机构的约 1,000 名用户替换两套旧系统。",
+                "在全球咨询环境中负责企业级交付与技术管理，包括与印度团队协作的 24×7 待命支持。",
+                "加拿大联邦注册咨询公司，十年来为企业与公共部门客户提供合同交付服务。",
+                "在 Udemy 发布了 20 门编程、DevOps 与云计算课程——教学是 Brian 保持基本功扎实的方式。"
+              ],
+              ".side-box h3": "领导经验",
+              ".side-box li": [
+                "<b>9 年</b>人员管理经验，团队最多 6 名直接下属",
+                "<b>5 年</b>领导跨职能敏捷产品团队",
+                "<b>2 年</b>与 UX 和服务设计团队协作",
+                "<b>3 年以上</b>指导实习生与项目经理",
+                "招聘、绩效评估、事故复盘、高管汇报",
+                "生产事故与客户升级，实时处理"
+              ],
+              "#about .sec-head h2": "关于 Brian Su",
+              ".about-grid > div p": [
+                "Brian 开发软件已超过三十年，自 ChatGPT 公开以来就一直在使用 AI——经验足够丰富，清楚系统的哪些部分必须精心设计，哪些部分可以安全地交给大语言模型加速。他使用现代 AI 工具设计与编码，像审查任何代码一样审查 AI 生成的代码，并创建智能体技能，让重复性工作一劳永逸。",
+                "客户得到的是一位<strong>首席负责人，而非一支待命团队</strong>：负责界定工作范围的人，就是亲自交付并在生产环境中负责的人。这意味着为一家银行现代化其交付平台、为安大略省政府部门替换旧系统，并在事故、升级与 24×7 待命轮值中保持企业系统稳定运行。",
+                "Brian 位于<strong>安大略省多伦多</strong>，可远程服务全加拿大，也可在大多伦多地区混合办公。他是加拿大公民，可在加拿大任何地方工作，无需雇主担保。"
+              ],
+              ".langs-card h3": "跨语言工作",
+              ".langs-card p:not(.soon)": "Brian 使用英语、普通话和粤语工作，并正在学习法语和西班牙语——这对服务加拿大各地乃至更远的团队与客户都很有帮助。",
+              ".langs-card .chips li": ["英语 English", "普通话", "粤语", "法语 Français", "西班牙语 Español"],
+              ".langs-card .soon": "本站提供英语、法语、中文、粤语和西班牙语版本——可在页面顶部切换语言。",
+              "#engage .sec-head h2": "两种合作方式",
+              "#engage .sec-head p": "无论您需要一位能迅速投入交付的合同顾问，还是一位经验丰富的资深员工，对话的开始都一样。",
+              ".engage .e-kicker": ["致合同客户", "致雇主"],
+              ".engage h3": ["聘请 Sutek", "全职聘请 Brian"],
+              ".engage > p": [
+                "一位资深工程师兼架构师加入您的团队，无需大型咨询公司的额外开销。",
+                "愿意考虑重视深厚工程能力与沉着生产判断力的资深职位。"
+              ],
+              ".engage li": [
+                "加拿大联邦注册公司——签约与开票简单",
+                "AI、数据、云、DevOps 或技术领导项目",
+                "远程服务全加拿大；大多伦多地区可混合办公",
+                "亲力亲为的交付：从架构到生产支持",
+                "资深 AI / 数据 / 平台工程职位",
+                "技术支持与事故领导职位",
+                "位于多伦多；加拿大公民，无需担保",
+                "适应待命值班，包括节假日与周末轮值"
+              ],
+              ".engage .btn": ["洽谈合同项目", "洽谈全职职位"],
+              ".contact h2": "开始对话",
+              ".contact .sub": "告诉 Brian 您正在构建、迁移或努力维持运行的系统。只需简短说明您的时间安排与所在地即可开始——完整简历与推荐人可应要求提供。",
+              "#copyEmail": "复制邮箱地址",
+              ".foot > span": ["© <span id='year'>2026</span> Sutek · 多伦多，安大略省，加拿大"]
+            }
+          },
+
+          yue: {
+            title: "Sutek — IT 同 AI 諮詢 | Brian Su，多倫多",
+            desc: "Sutek——Brian Su 喺多倫多嘅 IT 同 AI 諮詢公司。34 年 IT 經驗：應用 AI 同大語言模型系統、數據工程、雲端平台、DevOps 現代化同技術領導。可以承接合約項目，亦都考慮資深全職職位。",
+            copied: "已複製——",
+            subjects: ["Sutek 合約項目查詢", "Brian Su 全職職位", "你好 Sutek"],
+            aria: { brand: "Sutek — 首頁", nav: "主導航", langs: "語言" },
+            text: {
+              ".brand .tag": "IT 同 AI 諮詢 · 多倫多",
+              "nav.main a": ["服務", "代表項目", "經歷", "關於", "聯絡"],
+              ".hero .kicker": "Sutek · 加拿大聯邦註冊公司",
+              ".hero h1": "資深 IT 同 AI 工程，<span class='hl'>由頭到尾一手包辦。</span>",
+              ".hero .lede": "Sutek 係 <strong>Brian Su</strong> 喺多倫多嘅諮詢公司——佢係首席工程師兼技術經理，有 <strong>34 年 IT 經驗</strong>，由企業平台、數據工程到生產級 AI 系統。由一位資深人士對結果全權負責：架構、代碼、交付同支援。",
+              ".path .p-title": [
+                "需要合約顧問？&nbsp;<span class='arrow'>→</span>",
+                "請全職員工？&nbsp;<span class='arrow'>→</span>"
+              ],
+              ".path p:not(.p-title)": [
+                "將 AI、數據、雲端或者平台項目交俾 Sutek——公司已註冊，總部位於多倫多，可以遠程服務全加拿大，或者喺大多倫多地區混合辦公。",
+                "Brian 亦都願意考慮 AI 工程、數據平台同技術支援領導方面嘅資深職位。"
+              ],
+              ".stat .n": ["34<span class='unit'> 年</span>", "10<span class='unit'> 年</span>", "10<span class='unit'>+</span>", "~1,000"],
+              ".stat .d": [
+                "IT 經驗——工程、架構同技術管理",
+                "透過 Sutek 提供合約交付服務，公司係聯邦註冊",
+                "2026 年為一間加拿大大型銀行現代化嘅數據管道",
+                "一套省級平台服務嘅用戶，覆蓋 3 個省級部門"
+              ],
+              "#services .sec-head h2": "Sutek 嘅服務",
+              "#services .sec-head p": "四大業務領域，由一位資深工程師全權負責。每個項目都親力親為：Brian 親自設計、親自構建，仲會喺生產環境負責到底。",
+              ".svc h3": [
+                "應用 AI 同大語言模型系統",
+                "數據工程同雲端平台",
+                "DevOps 同平台現代化",
+                "技術領導同生產支援"
+              ],
+              ".svc p": [
+                "可以上生產嘅 AI，唔係演示品：檢索增強生成（RAG）、基於 MCP 嘅智能體工作流、大語言模型 API 集成——由第一日開始就內置評估、安全同成本控制。仲包括 LLM 網關營運：令牌預算、配額、速率限制、成本儀表板同異常告警。",
+                "基於 Databricks、Scala 同 Spark 嘅獎章架構（銅 / 銀 / 金）數據管道，Azure 上面嘅定時 ETL 編排，同埋決策者真係會用嘅分析——由交易異常檢測到員工記分卡。",
+                "團隊樂於接受嘅代碼倉庫同流水線現代化：GitHub Enterprise 遷移、可重用嘅 GitHub Actions、取代 Jenkins，同埋由 DEV/SIT 到 UAT/PROD 嘅受控發布模型。九年容器化、編排同基礎設施即代碼經驗。",
+                "為跨職能敏捷團隊提供解決方案架構同團隊領導，同埋嗰啲令系統值得信賴嘅幕後工作：生產事故、客戶升級、實時故障排查、24×7 待命、事故覆盤同清晰嘅高管匯報。"
+              ],
+              ".svc .chips li": [
+                "RAG", "智能體同 MCP", "LLM API", "評估", "AI 成本控制", "安全護欄同審計", "Python",
+                "Databricks", "Apache Spark", "Scala", "Azure", "ETL 管道", "數據質量",
+                "GitHub Enterprise", "GitHub Actions", "CI/CD", "Kubernetes", "Terraform", "遷移",
+                "解決方案架構", "團隊領導", "事故響應", "待命值班", "高管匯報", "指導新人"
+              ],
+              "#work .sec-head h2": "代表項目",
+              "#work .sec-head p": "近期項目，描述程度以客戶保密要求為限。推薦人同完整簡歷可以應要求提供。",
+              ".work .where": [
+                "加拿大大型銀行 · 2026",
+                "安大略省公共部門 · 2021–2022",
+                "AI 平台營運"
+              ],
+              ".work h3": [
+                "GitHub 同數據平台現代化，AI 輔助交付",
+                "省級平台，取代兩套舊系統",
+                "安全又經濟咁營運 LLM 平台"
+              ],
+              ".work > p:not(.where)": [
+                "將代碼倉庫由本地 GitHub Enterprise Server 遷移到 GitHub Enterprise Cloud，用可重用嘅 GitHub Actions 取代 Jenkins 流水線，仲構建咗銅/銀/金 Databricks 管道，用嚟做交易異常檢測同員工記分卡。仲創建咗全團隊都用緊嘅智能體技能。",
+                "擔任解決方案架構師，平台服務於省級部門、醫院同醫療服務機構。領導一支 12 人團隊（包括 6 名實習生），同內部 UX/服務設計團隊協作，約三個月內交付咗兩個版本。",
+                "LLM 網關營運，包括令牌預算、配額同速率限制；AI 成本儀表板同異常告警；安全、風險同合規控制，包括簽批同審計證據；同埋內部用戶支援、運行手冊同上手培訓，令團隊無驚無險咁採用 AI。"
+              ],
+              ".work .metrics b": ["7", "10+", "~20", "6", "~1,000", "2", "12", "2", "網關", "成本", "控制", "採用推廣"],
+              ".work .metrics span": [
+                "已遷移嘅代碼倉庫", "已重建嘅管道", "名開發人員，跨 2 個團隊", "全團隊採用嘅智能體技能",
+                "名用戶，覆蓋 3 個省級部門", "已取代嘅舊系統", "人團隊，由 Brian 領導", "個版本，間隔約 3 個月",
+                "預算 · 配額 · 限制", "儀表板同告警", "簽批同審計證據", "運行手冊同上手培訓"
+              ],
+              "#experience .sec-head h2": "經歷",
+              "#experience .sec-head p": "職業生涯橫跨一線工程、架構同人員管理——涉及金融服務、公共部門同全球諮詢行業。",
+              ".timeline .when": ["2026", "2021–2022", "2015–2020", "持續進行", "教育背景"],
+              ".timeline h3": [
+                "資深 AI / 數據工程師——加拿大大型銀行（透過 Sutek）",
+                "解決方案架構師——安大略省政府部門（透過 Sutek）",
+                "技術經理——埃森哲 (Accenture)",
+                "首席顧問——Sutek",
+                "學士學位——北京理工大學"
+              ],
+              ".timeline p": [
+                "GitHub 同流水線現代化、Azure Functions 觸發 Databricks ETL、Spark 管道，同埋借助智能體技能嘅 AI 輔助交付。",
+                "領導 12 人跨職能團隊，為三個省級部門同眾多醫療機構嘅約 1,000 名用戶取代兩套舊系統。",
+                "喺全球諮詢環境入面負責企業級交付同技術管理，包括同印度團隊協作嘅 24×7 待命支援。",
+                "加拿大聯邦註冊諮詢公司，十年嚟為企業同公共部門客戶提供合約交付服務。",
+                "喺 Udemy 發布咗 20 門編程、DevOps 同雲端課程——教學係 Brian 保持基本功扎實嘅方式。"
+              ],
+              ".side-box h3": "領導經驗",
+              ".side-box li": [
+                "<b>9 年</b>人員管理經驗，團隊最多 6 名直接下屬",
+                "<b>5 年</b>領導跨職能敏捷產品團隊",
+                "<b>2 年</b>同 UX 同服務設計團隊協作",
+                "<b>3 年以上</b>指導實習生同項目經理",
+                "招聘、績效評估、事故覆盤、高管匯報",
+                "生產事故同客戶升級，實時處理"
+              ],
+              "#about .sec-head h2": "關於 Brian Su",
+              ".about-grid > div p": [
+                "Brian 開發軟件已經超過三十年，自從 ChatGPT 公開以嚟就一直用緊 AI——經驗夠豐富，清楚系統邊啲部分必須精心設計，邊啲部分可以安全交俾大語言模型加速。佢用現代 AI 工具設計同編碼，好似審查任何代碼咁審查 AI 生成嘅代碼，仲會創建智能體技能，令重複性工作一勞永逸。",
+                "客戶得到嘅係一位<strong>首席負責人，而唔係一支待命團隊</strong>：負責界定工作範圍嘅人，就係親自交付並喺生產環境負責嘅人。呢個意味住為一間銀行現代化佢嘅交付平台、為安大略省政府部門取代舊系統，同埋喺事故、升級同 24×7 待命輪值入面保持企業系統穩定運行。",
+                "Brian 位於<strong>安大略省多倫多</strong>，可以遠程服務全加拿大，亦都可以喺大多倫多地區混合辦公。佢係加拿大公民，可以喺加拿大任何地方工作，唔需要僱主擔保。"
+              ],
+              ".langs-card h3": "跨語言工作",
+              ".langs-card p:not(.soon)": "Brian 用英語、普通話同粵語工作，仲學緊法語同西班牙語——對服務加拿大各地甚至更遠嘅團隊同客戶都好有幫助。",
+              ".langs-card .chips li": ["英語 English", "普通話", "粵語", "法語 Français", "西班牙語 Español"],
+              ".langs-card .soon": "本站提供英語、法語、中文、粵語同西班牙語版本——可以喺頁面頂部切換語言。",
+              "#engage .sec-head h2": "兩種合作方式",
+              "#engage .sec-head p": "無論您需要一位可以迅速投入交付嘅合約顧問，定係一位經驗豐富嘅資深員工，對話嘅開始都一樣。",
+              ".engage .e-kicker": ["致合約客戶", "致僱主"],
+              ".engage h3": ["聘請 Sutek", "全職聘請 Brian"],
+              ".engage > p": [
+                "一位資深工程師兼架構師加入您嘅團隊，唔使大型諮詢公司嘅額外開銷。",
+                "願意考慮重視深厚工程能力同沉著生產判斷力嘅資深職位。"
+              ],
+              ".engage li": [
+                "加拿大聯邦註冊公司——簽約同開票簡單",
+                "AI、數據、雲端、DevOps 或者技術領導項目",
+                "遠程服務全加拿大；大多倫多地區可以混合辦公",
+                "親力親為嘅交付：由架構到生產支援",
+                "資深 AI / 數據 / 平台工程職位",
+                "技術支援同事故領導職位",
+                "位於多倫多；加拿大公民，唔需要擔保",
+                "適應待命值班，包括節假日同週末輪值"
+              ],
+              ".engage .btn": ["洽談合約項目", "洽談全職職位"],
+              ".contact h2": "開始對話",
+              ".contact .sub": "話俾 Brian 知您正喺度構建、遷移或者努力維持運行嘅系統。只需簡單講吓您嘅時間安排同所在地就可以開始——完整簡歷同推薦人可以應要求提供。",
+              "#copyEmail": "複製電郵地址",
+              ".foot > span": ["© <span id='year'>2026</span> Sutek · 多倫多，安大略省，加拿大"]
+            }
+          },
+
+          es: {
+            title: "Sutek — Consultoría en TI e IA | Brian Su, Toronto",
+            desc: "Sutek: consultoría en TI e IA en Toronto, por Brian Su. 34 años en TI: IA aplicada y sistemas LLM, ingeniería de datos, plataformas en la nube, modernización DevOps y liderazgo técnico. Disponible para encargos por contrato y puestos sénior a tiempo completo.",
+            copied: "Copiado — ",
+            subjects: ["Encargo por contrato para Sutek", "Puesto a tiempo completo para Brian Su", "Hola Sutek"],
+            aria: { brand: "Sutek — inicio", nav: "Principal", langs: "Idioma" },
+            text: {
+              ".brand .tag": "CONSULTORÍA EN TI E IA · TORONTO",
+              "nav.main a": ["Servicios", "Proyectos", "Experiencia", "Sobre mí", "Contacto"],
+              ".hero .kicker": "Sutek · Sociedad constituida a nivel federal en Canadá",
+              ".hero h1": "Ingeniería sénior de TI e IA, <span class='hl'>entregada de principio a fin.</span>",
+              ".hero .lede": "Sutek es la consultora en Toronto de <strong>Brian Su</strong>, ingeniero principal y gerente técnico con <strong>34 años en TI</strong>, desde plataformas empresariales e ingeniería de datos hasta sistemas de IA en producción. Una sola persona sénior responsable del resultado: arquitectura, código, entrega y soporte.",
+              ".path .p-title": [
+                "¿Busca un consultor por contrato?&nbsp;<span class='arrow'>→</span>",
+                "¿Contrata a tiempo completo?&nbsp;<span class='arrow'>→</span>"
+              ],
+              ".path p:not(.p-title)": [
+                "Contrate a Sutek para proyectos de IA, datos, nube o plataformas: sociedad constituida, con sede en Toronto, en remoto en todo Canadá o híbrido en el área metropolitana de Toronto.",
+                "Brian también está abierto a puestos sénior en ingeniería de IA, plataformas de datos y liderazgo de soporte técnico."
+              ],
+              ".stat .n": ["34<span class='unit'> años</span>", "10<span class='unit'> años</span>", "10<span class='unit'>+</span>", "~1.000"],
+              ".stat .d": [
+                "en TI: ingeniería, arquitectura y gestión técnica",
+                "de entrega por contrato a través de Sutek, sociedad federal",
+                "pipelines modernizados en un gran banco canadiense en 2026",
+                "usuarios atendidos por una plataforma provincial en 3 ministerios"
+              ],
+              "#services .sec-head h2": "Qué hace Sutek",
+              "#services .sec-head p": "Cuatro áreas de práctica, un solo ingeniero sénior responsable. Cada encargo es práctico: Brian lo diseña, lo construye y responde por él en producción.",
+              ".svc h3": [
+                "IA aplicada y sistemas LLM",
+                "Ingeniería de datos y plataformas en la nube",
+                "DevOps y modernización de plataformas",
+                "Liderazgo técnico y soporte en producción"
+              ],
+              ".svc p": [
+                "IA lista para producción, no demostraciones: generación aumentada por recuperación (RAG), flujos de agentes con MCP e integración de API de LLM, con evaluación, seguridad y control de costos desde el primer día. Incluye operación de pasarelas LLM: presupuestos de tokens, cuotas, límites de velocidad, paneles de costos y alertas de anomalías.",
+                "Pipelines de datos con arquitectura medallón (bronce / plata / oro) en Databricks con Scala y Spark, orquestación ETL programada en Azure y análisis que los decisores realmente usan, desde detección de transacciones atípicas hasta tarjetas de puntuación de empleados.",
+                "Modernización de repositorios y pipelines que los equipos adoptan con gusto: migraciones a GitHub Enterprise, GitHub Actions reutilizables, reemplazo de Jenkins y un modelo de promoción controlado de DEV/SIT a UAT/PROD. Nueve años de contenedorización, orquestación e infraestructura como código.",
+                "Arquitectura de soluciones y liderazgo de equipos ágiles multifuncionales, además del trabajo discreto que mantiene la confianza en los sistemas: incidentes en producción, escalaciones de clientes, resolución de problemas en vivo, guardia 24×7, revisiones de incidentes e informes claros a la dirección."
+              ],
+              ".svc .chips li": [
+                "RAG", "Agentes y MCP", "API de LLM", "Evaluación", "Control de costos de IA", "Salvaguardas y auditoría", "Python",
+                "Databricks", "Apache Spark", "Scala", "Azure", "Pipelines ETL", "Calidad de datos",
+                "GitHub Enterprise", "GitHub Actions", "CI/CD", "Kubernetes", "Terraform", "Migración",
+                "Arquitectura de soluciones", "Liderazgo de equipos", "Respuesta a incidentes", "Guardia", "Informes a la dirección", "Mentoría"
+              ],
+              "#work .sec-head h2": "Proyectos destacados",
+              "#work .sec-head p": "Encargos recientes, descritos al nivel que permite la confidencialidad del cliente. Referencias y CV completo a petición.",
+              ".work .where": [
+                "Gran banco canadiense · 2026",
+                "Sector público de Ontario · 2021–2022",
+                "Operación de plataformas de IA"
+              ],
+              ".work h3": [
+                "Modernización de GitHub y de la plataforma de datos, asistida por IA",
+                "Plataforma provincial que reemplaza dos sistemas heredados",
+                "Operar plataformas LLM de forma segura y económica"
+              ],
+              ".work > p:not(.where)": [
+                "Migración de repositorios de GitHub Enterprise Server local a GitHub Enterprise Cloud, reemplazo de pipelines de Jenkins por GitHub Actions reutilizables y creación de pipelines Databricks bronce/plata/oro para detección de transacciones atípicas y tarjetas de empleados. Creación de habilidades de agentes que hoy usa todo el equipo.",
+                "Arquitecto de soluciones de una plataforma al servicio de ministerios, hospitales y proveedores de salud. Lideró un equipo de 12 personas, incluidos 6 estudiantes en prácticas, trabajó con un equipo interno de UX y diseño de servicios y entregó dos versiones con unos tres meses de diferencia.",
+                "Operación de pasarelas LLM con presupuestos de tokens, cuotas y límites de velocidad; paneles de costos de IA con alertas de anomalías; controles de seguridad, riesgo y cumplimiento con aprobaciones y evidencia de auditoría; y soporte a usuarios internos, manuales operativos e incorporación para adoptar la IA sin sorpresas."
+              ],
+              ".work .metrics b": ["7", "10+", "~20", "6", "~1.000", "2", "12", "2", "Pasarela", "Costos", "Controles", "Adopción"],
+              ".work .metrics span": [
+                "repositorios migrados", "pipelines reconstruidos", "desarrolladores en 2 equipos", "habilidades de agentes adoptadas por todo el equipo",
+                "usuarios en 3 ministerios", "sistemas heredados reemplazados", "personas en el equipo liderado", "versiones, con ~3 meses de diferencia",
+                "presupuestos · cuotas · límites", "paneles y alertas", "aprobaciones y evidencia de auditoría", "manuales e incorporación"
+              ],
+              "#experience .sec-head h2": "Experiencia",
+              "#experience .sec-head p": "Una carrera que combina ingeniería práctica, arquitectura y gestión de personas, en servicios financieros, sector público y consultoría global.",
+              ".timeline .when": ["2026", "2021–2022", "2015–2020", "En curso", "Formación"],
+              ".timeline h3": [
+                "Ingeniero sénior de IA / datos — gran banco canadiense (vía Sutek)",
+                "Arquitecto de soluciones — ministerios de Ontario (vía Sutek)",
+                "Gerente técnico — Accenture",
+                "Consultor principal — Sutek",
+                "Licenciatura — Instituto de Tecnología de Pekín (Beijing Institute of Technology)"
+              ],
+              ".timeline p": [
+                "Modernización de GitHub y pipelines, Azure Functions que activan ETL de Databricks, pipelines Spark y entrega asistida por IA con habilidades de agentes.",
+                "Lideró un equipo multifuncional de 12 personas que reemplazó dos sistemas heredados para ~1.000 usuarios en tres ministerios y muchos proveedores de salud.",
+                "Entrega empresarial y gestión técnica en consultoría global, incluida guardia 24×7 con un equipo en la India.",
+                "Consultora canadiense constituida a nivel federal, con una década de entrega por contrato para clientes empresariales y del sector público.",
+                "Autor de 20 cursos publicados en Udemy sobre programación, DevOps y nube: enseñar es su manera de mantener afilados los fundamentos."
+              ],
+              ".side-box h3": "Trayectoria de liderazgo",
+              ".side-box li": [
+                "<b>9 años</b> de gestión de personas, equipos de hasta 6 subordinados directos",
+                "<b>5 años</b> liderando equipos ágiles multifuncionales de producto",
+                "<b>2 años</b> trabajando con equipos de UX y diseño de servicios",
+                "<b>Más de 3 años</b> de mentoría a estudiantes en prácticas y gerentes de proyecto",
+                "Contratación, evaluaciones de desempeño, revisiones de incidentes, informes a la dirección",
+                "Incidentes en producción y escalaciones de clientes, atendidos en vivo"
+              ],
+              "#about .sec-head h2": "Sobre Brian Su",
+              ".about-grid > div p": [
+                "Brian lleva más de tres décadas creando software y trabaja con IA desde que ChatGPT se hizo público: tiempo suficiente para saber qué partes de un sistema deben diseñarse con cuidado y cuáles puede acelerar un LLM con seguridad. Diseña y programa con herramientas modernas de IA, revisa el código generado por IA como cualquier otro código y crea habilidades de agentes para que el trabajo repetitivo quede hecho.",
+                "Los clientes obtienen un <strong>principal, no un equipo en reserva</strong>: la persona que define el trabajo es la que lo entrega y responde por él en producción. Eso ha significado modernizar la plataforma de entrega de un banco, reemplazar sistemas heredados para ministerios de Ontario y mantener sistemas empresariales en funcionamiento entre incidentes, escalaciones y guardias 24×7.",
+                "Con sede en <strong>Toronto, Ontario</strong>, Brian trabaja en remoto en todo Canadá y en híbrido en el área metropolitana de Toronto. Es ciudadano canadiense, autorizado a trabajar en cualquier lugar de Canadá sin patrocinio."
+              ],
+              ".langs-card h3": "Trabajo en varios idiomas",
+              ".langs-card p:not(.soon)": "Brian trabaja en inglés, mandarín y cantonés, y estudia francés y español, algo útil con equipos y clientes en todo Canadá y más allá.",
+              ".langs-card .chips li": ["Inglés", "Mandarín 中文", "Cantonés 粤语", "Francés", "Español"],
+              ".langs-card .soon": "Este sitio está disponible en inglés, francés, chino, cantonés y español: cambie de idioma en la parte superior de la página.",
+              "#engage .sec-head h2": "Dos formas de trabajar juntos",
+              "#engage .sec-head p": "Tanto si necesita un consultor que empiece a entregar rápidamente como un empleado sénior con décadas de criterio, la conversación empieza igual.",
+              ".engage .e-kicker": ["Para clientes por contrato", "Para empleadores"],
+              ".engage h3": ["Contratar a Sutek", "Contratar a Brian a tiempo completo"],
+              ".engage > p": [
+                "Un ingeniero-arquitecto sénior en su equipo, sin los gastos generales de una gran consultora.",
+                "Abierto a puestos sénior donde importan la ingeniería profunda y un criterio sereno en producción."
+              ],
+              ".engage li": [
+                "Sociedad constituida a nivel federal en Canadá: contratación y facturación sencillas",
+                "Encargos de IA, datos, nube, DevOps o liderazgo técnico",
+                "En remoto en todo Canadá; híbrido en el área metropolitana de Toronto",
+                "Entrega práctica: de la arquitectura al soporte en producción",
+                "Puestos sénior de ingeniería de IA / datos / plataformas",
+                "Puestos de soporte técnico y liderazgo de incidentes",
+                "Con sede en Toronto; ciudadano canadiense, sin patrocinio",
+                "Cómodo con guardias, incluidos festivos y fines de semana"
+              ],
+              ".engage .btn": ["Hablar de un encargo por contrato", "Hablar de un puesto a tiempo completo"],
+              ".contact h2": "Iniciar una conversación",
+              ".contact .sub": "Cuéntele a Brian qué está construyendo, migrando o tratando de mantener en funcionamiento. Una nota breve con su plazo y ubicación basta para empezar; CV completo y referencias a petición.",
+              "#copyEmail": "Copiar la dirección de correo",
+              ".foot > span": ["© <span id='year'>2026</span> Sutek · Toronto, Ontario, Canadá"]
+            }
+          }
+        };
+
+        /* Capture the English originals before any swap, so EN restores
+           the markup exactly as written. */
+        var selectors = Object.keys(I18N.fr.text);
+        var originals = {};
+        selectors.forEach(function (sel) {
+          originals[sel] = Array.prototype.map.call(
+            document.querySelectorAll(sel),
+            function (el) { return el.innerHTML; }
+          );
+        });
+
+        var metaDesc = document.querySelector('meta[name="description"]');
+        var enMeta = { title: document.title, desc: metaDesc.getAttribute("content") };
+        var engageBtns = document.querySelectorAll(".engage .btn");
+        var mailLinks = [engageBtns[0], engageBtns[1], document.querySelector(".contact .btn.solid")];
+        var enHrefs = mailLinks.map(function (a) { return a.getAttribute("href"); });
+        var brand = document.querySelector(".brand");
+        var nav = document.querySelector("nav.main");
+        var langsGroup = document.querySelector(".langs");
+        var enAria = {
+          brand: brand.getAttribute("aria-label"),
+          nav: nav.getAttribute("aria-label"),
+          langs: langsGroup.getAttribute("aria-label")
+        };
         var buttons = document.querySelectorAll(".langs button");
-        var noteTimer = null;
-        function hideNote() {
-          note.classList.remove("show");
-          note.textContent = "";
-          if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+        var msg = document.getElementById("copiedMsg");
+        var copiedPrefix = "Copied — ";
+
+        function applyLang(code, updateUrl) {
+          if (code !== "en" && !I18N[code]) code = "en";
+          var dict = code === "en" ? null : I18N[code];
+
+          selectors.forEach(function (sel) {
+            var els = document.querySelectorAll(sel);
+            var values = dict ? dict.text[sel] : originals[sel];
+            if (typeof values === "string") values = [values];
+            if (!values) return;
+            for (var i = 0; i < values.length && i < els.length; i++) {
+              els[i].innerHTML = values[i];
+            }
+          });
+
+          document.title = dict ? dict.title : enMeta.title;
+          metaDesc.setAttribute("content", dict ? dict.desc : enMeta.desc);
+          document.documentElement.lang = HTML_LANG[code];
+          brand.setAttribute("aria-label", dict ? dict.aria.brand : enAria.brand);
+          nav.setAttribute("aria-label", dict ? dict.aria.nav : enAria.nav);
+          langsGroup.setAttribute("aria-label", dict ? dict.aria.langs : enAria.langs);
+          mailLinks.forEach(function (a, i) {
+            a.setAttribute("href", dict
+              ? "mailto:" + EMAIL + "?subject=" + encodeURIComponent(dict.subjects[i])
+              : enHrefs[i]);
+          });
+          copiedPrefix = dict ? dict.copied : "Copied — ";
+          msg.textContent = "";
+
+          var year = document.getElementById("year");
+          if (year) year.textContent = new Date().getFullYear();
+
+          buttons.forEach(function (btn) {
+            if (btn.getAttribute("data-lang") === code) {
+              btn.setAttribute("aria-current", "true");
+            } else {
+              btn.removeAttribute("aria-current");
+            }
+          });
+
+          if (updateUrl) {
+            try {
+              window.history.replaceState(null, "", "?lang=" + code);
+            } catch (e) { /* sandboxed frame: language still switches in place */ }
+          }
         }
+
         buttons.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var lang = btn.getAttribute("data-lang");
-            if (lang === "English") {
-              hideNote();
-            } else {
-              note.textContent = "The " + lang + " edition of this site is planned. For now, please write to Brian in " + lang + " — he will be glad to reply.";
-              note.classList.add("show");
-              if (noteTimer) clearTimeout(noteTimer);
-              noteTimer = setTimeout(hideNote, 7000);
-            }
+            applyLang(btn.getAttribute("data-lang"), true);
           });
         });
 
+        /* First visit: ?lang=fr (etc.) wins, otherwise follow the
+           browser's language; English is the fallback. */
+        function detectLang() {
+          try {
+            var q = new URLSearchParams(window.location.search).get("lang");
+            if (q && (q === "en" || I18N[q])) return q;
+          } catch (e) { /* fall through to browser language */ }
+          var navLang = (navigator.language || "en").toLowerCase();
+          if (navLang.indexOf("fr") === 0) return "fr";
+          if (navLang.indexOf("es") === 0) return "es";
+          if (navLang.indexOf("yue") === 0 || navLang === "zh-hk" || navLang === "zh-mo") return "yue";
+          if (navLang.indexOf("zh") === 0) return "zh";
+          return "en";
+        }
+        applyLang(detectLang(), false);
+
         // Copy email with in-page feedback (no alert dialogs).
         var copyBtn = document.getElementById("copyEmail");
-        var msg = document.getElementById("copiedMsg");
         copyBtn.addEventListener("click", function () {
-          var email = "BrianSu2004@hotmail.com";
-          function done() { msg.textContent = "Copied — " + email; }
+          function done() { msg.textContent = copiedPrefix + EMAIL; }
           function fallback() {
             var ta = document.createElement("textarea");
-            ta.value = email;
+            ta.value = EMAIL;
             ta.style.position = "fixed";
             ta.style.opacity = "0";
             document.body.appendChild(ta);
             ta.select();
             try { document.execCommand("copy"); done(); }
-            catch (e) { msg.textContent = email; }
+            catch (e) { msg.textContent = EMAIL; }
             document.body.removeChild(ta);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(done, fallback);
+            navigator.clipboard.writeText(EMAIL).then(done, fallback);
           } else {
             fallback();
           }
